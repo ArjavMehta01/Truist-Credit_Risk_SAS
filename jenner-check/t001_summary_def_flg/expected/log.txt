@@ -1,0 +1,91 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Adapted from Data Analysis/Analysis/summary.sas: default-flag derivation + PD by date */
+5          /* environment setup: small mock of DATA.sample (loan-month performance rows) */
+6          libname DATA ".";
+NOTE: Libref DATA was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_0c91e1b08e0248a6a720956d91c4d976
+7          data DATA.sample;
+8            input loan_id :$12. act_date :$7. dlq_stat zb_code :$2.;
+9            datalines;
+25         ;
+26         run;
+
+NOTE: The data set DATA.SAMPLE has 15 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+27
+28         * prepare data for calculating PD;
+29         data DATA.tmp;
+30           set DATA.sample;
+31           label def_flg = "Default Flag";
+32           if missing(dlq_stat) then delete;
+33           else do;
+34             if dlq_stat < 3 then def_flg = 0;
+35             else if dlq_stat = 999 and (nmiss(zb_code) or zb_code in ("01" "06")) then def_flg = 0;
+36             else def_flg = 1;
+37           end;
+38         run;
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      35:39
+
+NOTE: There were 15 observations read from the data set DATA.SAMPLE.
+NOTE: The data set DATA.TMP has 14 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+39
+40         proc sort data = DATA.tmp;
+41           by loan_id descending def_flg;
+42         run;
+NOTE: There were 14 observations read from the data set DATA.TMP.
+NOTE: The data set DATA.TMP has 14 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43
+44         * PD time series scatter plot;
+45         ods output CrossTabFreqs = tmp;
+46         proc freq data = DATA.tmp;
+47           table act_date*def_flg;
+48         run;
+NOTE: There were 14 observations read from the data set DATA.TMP.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+49
+50         data tmp(keep = act_date rowpercent);
+51           set tmp;
+52           label rowpercent = "Probability of Default (%)";
+53           if def_flg = 1 & _type_ = "11";
+54         run;
+
+NOTE: There were 12 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 3 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+55
+56         proc print data = tmp;
+57         run;
+
+NOTE: There were 3 observations read from the data set WORK.TMP.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

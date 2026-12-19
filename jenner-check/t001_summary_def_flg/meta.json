@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_summary_def_flg",
+  "source_file": "Data Analysis/Analysis/summary.sas",
+  "source_blob_sha": "418e804b753df5be9cc8a44684a0c6856f05709d",
+  "source_commit": "d549bc0aaa2917cace4c794bab98cc01937398a3",
+  "notes": "Default-flag derivation, sort and PROC FREQ PD-by-date step from summary.sas, run on a 15-row mock of DATA.sample."
+}

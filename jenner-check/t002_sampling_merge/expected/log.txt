@@ -1,0 +1,119 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Adapted from Data Analysis/Analysis/sampling.sas: merge the sampled-ID file onto a quarter's combined data */
+5          /* environment setup: write the first rows of Data/ACQ_IDsample.csv to a temp file, mock DATA.combined_Q1 */
+6          %let quarter = Q1;
+7          libname DATA ".";
+NOTE: Libref DATA was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_b11533c92fbb41b1a3b7cf436e4bf818
+8
+9          filename ACQid temp;
+10         data _null_;
+11           file ACQid;
+12           put "train_flg,id";
+13           put "1,100047441765";
+14           put "0,100096351171";
+15           put "1,100305765292";
+16           put "1,100605996148";
+17           put "0,100960871787";
+18           put "0,101004246617";
+19           put "0,101064369561";
+20           put "0,101284273913";
+21           put "0,101547851633";
+22           put "0,101699970832";
+23           put "0,101796402256";
+24           put "0,101975176837";
+25           put "0,102094613740";
+26           put "0,102133443786";
+27           put "1,102252781017";
+28           put "0,102273403200";
+29           put "0,102301428020";
+30           put "0,102480082621";
+31           put "0,102610903370";
+32           put "0,102659727580";
+33         run;
+NOTE: Writing to fileref ACQid (/tmp/work/r_b11533c92fbb41b1a3b7cf436e4bf818/work/dd321df9-9e0b-4561-b3b6-f930e276375f/jenner_temp_ACQID_3c0f270982f84564ba5138b1bce8cc0e.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+34
+35         data DATA.combined_Q1;
+36           input loan_id :$12. dlq_stat act_upb;
+37           datalines;
+47         ;
+48         run;
+
+NOTE: The data set DATA.COMBINED_Q1 has 9 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+49
+50         data id_sample;
+51           infile ACQid dsd firstobs = 2;
+52           input tran_flg loan_id:$12.;
+53         run;
+NOTE: Reading from fileref ACQid (work/dd321df9-9e0b-4561-b3b6-f930e276375f/jenner_temp_ACQID_3c0f270982f84564ba5138b1bce8cc0e.tmp)
+
+NOTE: 20 records were read from the infile ACQID.
+NOTE: The data set WORK.ID_SAMPLE has 20 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+54
+55         proc sort data = id_sample;
+56           by loan_id;
+57         run;
+NOTE: There were 20 observations read from the data set WORK.ID_SAMPLE.
+NOTE: The data set WORK.ID_SAMPLE has 20 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+58
+59         proc sort data = DATA.combined_&quarter tagsort;
+60           by loan_id;
+61         run;
+NOTE: There were 9 observations read from the data set DATA.COMBINED_Q1.
+NOTE: The data set DATA.COMBINED_Q1 has 9 observations and 3 variables.
+NOTE: TAGSORT option acknowledged.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+62
+63         data DATA.sample_&quarter;
+64           merge DATA.combined_&quarter id_sample;
+65           by loan_id;
+66           if tran_flg & ^missing(dlq_stat);
+67         run;
+
+NOTE: There were 9 observations read from the data set DATA.COMBINED_Q1.
+NOTE: There were 20 observations read from the data set WORK.ID_SAMPLE.
+NOTE: The data set DATA.SAMPLE_Q1 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+68
+69         proc print data = DATA.sample_&quarter;
+70         run;
+
+NOTE: There were 3 observations read from the data set DATA.SAMPLE_Q1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

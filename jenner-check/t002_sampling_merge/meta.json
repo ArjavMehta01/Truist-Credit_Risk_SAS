@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_sampling_merge",
+  "source_file": "Data Analysis/Analysis/sampling.sas",
+  "source_blob_sha": "936ec683b1641d4ca8040a7c3725bf4276f59895",
+  "source_commit": "d549bc0aaa2917cace4c794bab98cc01937398a3",
+  "notes": "ID-file read, sort and merge from sampling.sas; first 20 rows of ACQ_IDsample.csv written to a temp file, mock DATA.combined_Q1."
+}
