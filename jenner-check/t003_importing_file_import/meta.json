@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_importing_file_import",
+  "source_file": "RUNTHIS/importing.sas",
+  "source_blob_sha": "ee0ea61243be1d3ac7ce8ea0bf108de6f7e363c8",
+  "source_commit": "d549bc0aaa2917cace4c794bab98cc01937398a3",
+  "notes": "Acquisition read from the file_import macro in importing.sas, run on two mock pipe-delimited rows written to a temp file."
+}

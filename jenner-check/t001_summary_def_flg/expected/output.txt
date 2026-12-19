@@ -1,0 +1,41 @@
+                                                   The Jenner System             13:45 Saturday, December 19, 2026     1
+
+                                                   The FREQ Procedure
+
+                                              Table of act_date by def_flg
+
+                                          act_date     def_flg(Default Flag)
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                          2010Q1   |      5 |      0 |      5
+                                                   |  35.71 |   0.00 |  35.71
+                                                   | 100.00 |   0.00 |
+                                                   |  50.00 |   0.00 |
+                                          ---------+--------+--------+
+                                          2010Q2   |      4 |      1 |      5
+                                                   |  28.57 |   7.14 |  35.71
+                                                   |  80.00 |  20.00 |
+                                                   |  40.00 |  25.00 |
+                                          ---------+--------+--------+
+                                          2010Q3   |      1 |      3 |      4
+                                                   |   7.14 |  21.43 |  28.57
+                                                   |  25.00 |  75.00 |
+                                                   |  10.00 |  75.00 |
+                                          ---------+--------+--------+
+                                          Total          10        4       14
+                                                      71.43    28.57   100.00
+
+
+                                                   The Jenner System             13:45 Saturday, December 19, 2026     2
+
+                                                       act_        Row
+                                                Obs    date      Percent
+
+                                                 1     2010Q1      0.00
+                                                 2     2010Q2     20.00
+                                                 3     2010Q3     75.00
+

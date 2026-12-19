@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-19T13:45:33.073450Z",
+  "_captured_run_id": "r_b11533c92fbb41b1a3b7cf436e4bf818",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set DATA.COMBINED_Q1 has 9 observations and 3 variables.",
+    "NOTE: The data set WORK.ID_SAMPLE has 20 observations and 2 variables.",
+    "NOTE: There were 20 observations read from the data set WORK.ID_SAMPLE.",
+    "NOTE: The data set WORK.ID_SAMPLE has 20 observations and 2 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

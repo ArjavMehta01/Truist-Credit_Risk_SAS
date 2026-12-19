@@ -1,0 +1,68 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Adapted from RUNTHIS/importing.sas: the file_import macro's acquisition read (pipe-delimited, mm/yyyy dates) */
+5          /* environment setup: write two mock pipe-delimited acquisition rows to a temp file */
+6          %let acq_head = loan_id :$12.     orig_chn :$1.     seller :$80.
+7                          orig_rt           orig_amt          orig_trm
+8                          x_orig_date :$7.  x_first_pay :$7.  oltv
+9                          ocltv             num_bo            dti
+10                         cscore_b          fthb_flg :$1.     purpose :$1.
+11                         prop_typ :$2.     num_unit          occ_stat :$1.
+12                         state :$2.        zip_3 :$3.        mi_pct
+13                         x_prod_type :$3.  cscore_c          mi_type
+14                         relo_flg :$1.
+15                         ;
+16
+17         filename acqfile temp;
+18         data _null_;
+19           file acqfile;
+20           put "100000000001|R|SOME BANK|4.5|200000|360|03/2007|05/2007|80|80|1|35|720|N|P|SF|1|P|CA|940|0|FRM|720||N";
+21           put "100000000002|B|OTHER BANK|5.125|150000|360|06/2007|08/2007|90|90|2|42|665|Y|C|CO|1|I|TX|750|25|FRM|665|1|Y";
+22         run;
+NOTE: Writing to fileref acqfile (/tmp/work/r_bb0fb4cbf4c44e2c99e40d5567c0238f/work/4aa8ac15-a6fa-40f5-897d-7bd72d3e7299/jenner_temp_ACQFILE_d567c960cf5e4a0c83f5e596f7ec1e3e.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23
+24         %macro file_import (quarter);
+25           data acq_&quarter (drop=x_orig_date x_first_pay x_prod_type);
+26             infile acqfile delimiter='|' MISSOVER DSD
+27               lrecl=32767;
+28             input &acq_head;
+29             ** date conversion - convert mm/yyyy to sas date **;
+30             format orig_dte frst_dte mmddyy8.;
+31             orig_dte=mdy(input(substr(x_orig_date, 1, 2), 2.), 1,
+32               input(substr(x_orig_date, 4, 4), 4.));
+33             frst_dte=mdy(input(substr(x_first_pay, 1, 2), 2.), 1,
+34               input(substr(x_first_pay, 4, 4), 4.));
+35             ** product **;
+36             length product $ 4;
+37             product='fr30';
+38           run;
+39         %mend file_import;
+40
+41         %file_import(2007Q1);
+NOTE: Reading from fileref acqfile (work/4aa8ac15-a6fa-40f5-897d-7bd72d3e7299/jenner_temp_ACQFILE_d567c960cf5e4a0c83f5e596f7ec1e3e.tmp)
+
+NOTE: 2 records were read from the infile ACQFILE.
+NOTE: The data set WORK.ACQ_2007Q1 has 2 observations and 25 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+42
+43         proc print data = acq_2007Q1;
+44         run;
+
+NOTE: There were 2 observations read from the data set WORK.ACQ_2007Q1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

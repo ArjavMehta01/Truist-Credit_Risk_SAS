@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-19T13:45:51.682003Z",
+  "_captured_run_id": "r_bb0fb4cbf4c44e2c99e40d5567c0238f",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.ACQ_2007Q1 has 2 observations and 25 variables.",
+    "NOTE: There were 2 observations read from the data set WORK.ACQ_2007Q1."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

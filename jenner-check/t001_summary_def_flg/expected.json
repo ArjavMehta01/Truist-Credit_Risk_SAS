@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-19T13:45:28.811157Z",
+  "_captured_run_id": "r_0c91e1b08e0248a6a720956d91c4d976",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set DATA.SAMPLE has 15 observations and 4 variables.",
+    "NOTE: There were 15 observations read from the data set DATA.SAMPLE.",
+    "NOTE: The data set DATA.TMP has 14 observations and 5 variables.",
+    "NOTE: There were 14 observations read from the data set DATA.TMP."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
